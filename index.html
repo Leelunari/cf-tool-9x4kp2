@@ -199,6 +199,56 @@
     pointer-events:none;z-index:12;
   }
 
+  /* 크게 보기 버튼 — 사진 우상단에 붙는 크림 톤 알약 (위치는 JS가 사진 모서리에 맞춤) */
+  .zoom-btn{
+    position:absolute;right:10px;top:10px;z-index:13;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:40px;appearance:none;cursor:pointer;
+    padding:0 14px 0 11px;border-radius:999px;
+    border:1px solid var(--accent-line);
+    background:rgba(255,253,248,.96);
+    color:var(--accent-ink);font-size:12.5px;font-weight:700;letter-spacing:-.2px;
+    box-shadow:0 6px 18px rgba(120,88,44,.22);
+    touch-action:manipulation;
+  }
+  .zoom-btn svg{width:15px;height:15px;flex:0 0 auto;display:block}
+  .zoom-btn span{line-height:1}
+  .zoom-btn:active{transform:scale(.96);background:var(--accent-soft)}
+
+  /* ---------- 크게 보기 (전체화면 라이트박스) ---------- */
+  #zoomBox{
+    position:fixed;inset:0;z-index:80;
+    background:radial-gradient(circle at 50% 38%,#3b2c1d 0%,#1d1610 68%,#140f0a 100%);
+    display:flex;align-items:center;justify-content:center;
+    padding:calc(env(safe-area-inset-top) + 10px) 8px calc(env(safe-area-inset-bottom) + 10px);
+    -webkit-user-select:none;user-select:none;
+  }
+  #zoomImg{
+    max-width:100%;max-height:100%;width:auto;height:auto;display:block;
+    border-radius:14px;box-shadow:0 18px 52px rgba(0,0,0,.48);
+    -webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;
+  }
+  #zoomClose{
+    position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 10px);
+    width:42px;height:42px;border-radius:50%;appearance:none;padding:0;
+    border:1px solid rgba(255,243,220,.34);background:rgba(253,246,234,.16);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    color:#fff6e6;font-size:17px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;z-index:2;
+  }
+  #zoomClose:active{background:rgba(253,246,234,.32)}
+  #zoomBadge{
+    position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 58px);transform:translateX(-50%);
+    background:rgba(253,246,234,.95);border:1px solid var(--accent-line);color:var(--accent-ink);
+    font-size:11.5px;font-weight:700;letter-spacing:.2px;padding:5px 13px;border-radius:999px;
+    z-index:2;
+  }
+  #zoomHint{
+    position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);
+    margin:0;text-align:center;color:rgba(255,246,230,.72);font-size:11.5px;
+    letter-spacing:-.1px;line-height:1.5;pointer-events:none;z-index:2;
+  }
+
   .panel{
     flex:0 0 auto;
     background:var(--panel);
@@ -326,6 +376,7 @@
   body.cropping #tweakPanel,
   body.cropping #applyAll,
   body.cropping .hint,
+  body.cropping .zoom-btn,
   body.cropping #editActions{display:none !important}
 
   #cropBar{display:flex;flex-direction:column;gap:9px}
@@ -540,6 +591,7 @@
   <h3>편집</h3>
   <ol>
     <li><b>꾹 눌러 원본 비교</b> — 사진을 손가락으로 누르고 있는 동안만 필터를 뺀 원본이 보입니다.</li>
+    <li><b>크게 보기</b> — 사진 우상단의 <b>크게 보기</b> 버튼을 누르면 지금 색감 그대로 화면 가득 크게 봅니다. 크게 연 화면에서도 꾹 누르면 원본, 바깥이나 <b>✕</b>를 누르면 돌아옵니다.</li>
     <li><b>전체 사진에 적용</b> — 지금 사진의 필터·강도·밝기·따뜻함·대비를 불러온 사진 모두에 한 번에 넣습니다.</li>
     <li><b>&lt; / &gt;</b> — 필터 변경·전체 적용·자르기·회전·초기화를 한 단계씩 되돌리거나 다시 살립니다(60단계).</li>
     <li><b>자르기</b> — 자유/1:1/4:5/9:16/16:9 비율로 자르고, <b>회전</b>·<b>좌우반전</b>도 여기서 합니다.</li>
@@ -570,6 +622,7 @@
     <ul class="facts">
       <li><span class="tick">✓</span><span><span class="k">7가지 크림 필터</span> — 생크림·살구버터·딸기버터·솜사탕·하이엔드·햇살·모닝필름</span></li>
       <li><span class="tick">✓</span><span><span class="k">꾹 눌러 원본 비교</span> — 누르고 있는 동안만 필터 전 사진을 봅니다.</span></li>
+      <li><span class="tick">✓</span><span><span class="k">크게 보기</span> — 사진 우상단 버튼으로 화면 가득 미리 봅니다.</span></li>
       <li><span class="tick">✓</span><span><span class="k">여러 장 한 번에</span> — 사진마다 따로, 또는 전체에 한 번에 적용.</span></li>
       <li><span class="tick">✓</span><span><span class="k">인터넷 없이 동작</span> — 비행기 모드에서도 그대로 쓸 수 있어요.</span></li>
       <li><span class="tick">✓</span><span><span class="k">📱 사진 앱 저장</span> — 아이폰 공유 시트로 사진 앱에 바로 저장합니다.</span></li>
@@ -597,6 +650,12 @@
     </div>
     <div class="stage">
       <canvas id="view"></canvas>
+      <button class="zoom-btn" id="zoomBtn" aria-label="크게 보기" title="크게 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9V4h5"/><path d="M20 15v5h-5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/>
+        </svg><span>크게 보기</span>
+      </button>
       <div id="compareBadge" hidden>원본</div>
       <div id="cropLayer" hidden>
         <div class="crop-shade" id="shadeT"></div>
@@ -683,6 +742,13 @@
     </div>
   </section>
 </main>
+
+<div id="zoomBox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <img id="zoomImg" alt="필터를 적용한 사진 크게 보기">
+  <div id="zoomBadge" hidden>원본</div>
+  <button id="zoomClose" aria-label="크게 보기 닫기">✕</button>
+  <p id="zoomHint">꾹 누르면 원본 · 바깥을 누르면 닫혀요</p>
+</div>
 
 <div id="busy"><div class="spinner"></div><div id="busyText">처리 중…</div></div>
 <div id="toast"></div>
@@ -887,6 +953,11 @@
   var saveImg = $('saveImg');
   var thumbBar = $('thumbBar');
   var thumbsWrap = $('thumbs');
+  var zoomBtn = $('zoomBtn');
+  var zoomBox = $('zoomBox');
+  var zoomImg = $('zoomImg');
+  var zoomBadge = $('zoomBadge');
+  var stageEl = document.querySelector('.stage');
   var savedEl = $('savedToast');
   var savedMsgEl = savedEl ? savedEl.querySelector('.msg') : null;
 
@@ -1199,6 +1270,7 @@
     paintView(false);
     buildChips();
     if (cropping) { layoutCropLayer(); drawCropBox(); }
+    scheduleZoomBtn();
   }
 
   /* ============================================================
@@ -1501,6 +1573,86 @@
     comparing = false;
     compareBadge.hidden = true;
     paintView(false);
+  }
+
+  /* ============================================================
+     크게 보기 (전체화면 미리보기 · 꾹 눌러 원본 비교)
+     지금 적용된 필터·미세보정·자르기가 모두 반영된 결과를 화면 가득 보여 준다.
+     ============================================================ */
+  var zoomOpen = false;
+  var zoomShowingOrig = false;
+  var zoomFilteredUrl = '';
+  var zoomOrigUrl = '';
+
+  function zoomUrl(canvas) {
+    try { return canvas.toDataURL('image/jpeg', 0.94); } catch (_) { return ''; }
+  }
+
+  /* 버튼을 사진 우상단 모서리에 붙인다 (사진이 작아도 사진 옆에 붙어 있게) */
+  function positionZoomBtn() {
+    if (!zoomBtn || !stageEl || !ed) return;
+    var sr = stageEl.getBoundingClientRect();
+    var r = view.getBoundingClientRect();
+    if (!sr.width || !r.width || !r.height) return;
+    var right = sr.right - r.right + 8;
+    var top = r.top - sr.top + 8;
+    zoomBtn.style.right = Math.round(Math.max(6, right)) + 'px';
+    zoomBtn.style.top = Math.round(Math.max(6, top)) + 'px';
+  }
+
+  /* 캔버스를 그리는 중에 바로 레이아웃을 읽지 않도록 다음 프레임으로 미룬다
+     (무거운 캔버스 작업과 동기 레이아웃이 겹치지 않게) */
+  var zoomPosRaf = 0;
+  function scheduleZoomBtn() {
+    if (zoomPosRaf) return;
+    var run = function () { zoomPosRaf = 0; positionZoomBtn(); };
+    try { zoomPosRaf = requestAnimationFrame(run); }
+    catch (_) { zoomPosRaf = 0; setTimeout(run, 16); }
+  }
+
+  function openZoom() {
+    var d = curDoc();
+    if (!ed || !d || cropping || zoomOpen) return;
+    endCompare();                                  // 비교 중이면 필터본으로 돌린 뒤 연다
+    var url = zoomUrl(ed.out);
+    if (!url) url = zoomUrl(view);
+    if (!url) { toast('크게 볼 사진을 만들 수 없어요'); return; }
+    zoomFilteredUrl = url;
+    zoomOrigUrl = '';
+    zoomShowingOrig = false;
+    zoomBadge.hidden = true;
+    zoomImg.src = url;
+    zoomBox.hidden = false;
+    zoomOpen = true;
+    document.body.classList.add('zooming');
+  }
+
+  function closeZoom() {
+    if (!zoomOpen) return;
+    zoomOpen = false;
+    zoomShowingOrig = false;
+    zoomBox.hidden = true;
+    zoomBadge.hidden = true;
+    zoomImg.removeAttribute('src');
+    zoomFilteredUrl = '';
+    zoomOrigUrl = '';
+    document.body.classList.remove('zooming');
+  }
+
+  function zoomShowOriginal() {
+    if (!zoomOpen || !ed || zoomShowingOrig) return;
+    if (!zoomOrigUrl) zoomOrigUrl = zoomUrl(ed.photo);
+    if (!zoomOrigUrl) return;
+    zoomShowingOrig = true;
+    zoomImg.src = zoomOrigUrl;
+    zoomBadge.hidden = false;
+  }
+
+  function zoomShowFiltered() {
+    if (!zoomOpen || !zoomShowingOrig) return;
+    zoomShowingOrig = false;
+    zoomBadge.hidden = true;
+    if (zoomFilteredUrl) zoomImg.src = zoomFilteredUrl;
   }
 
   /* ============================================================
@@ -2069,6 +2221,7 @@
     tweakPanel.hidden = !open;
     tweakToggle.classList.toggle('open', open);
     tweakToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    scheduleZoomBtn();
   }
 
   /* ============================================================
@@ -2161,6 +2314,7 @@
 
   function backToStart() {
     if (cropping) closeCropUI();
+    closeZoom();
     sheet.classList.remove('open');
     saveOverlay.hidden = true;
     setScreen('start');
@@ -2191,6 +2345,7 @@
   $('helpBtn').addEventListener('click', function () {
     helpPanel.hidden = !helpPanel.hidden;
     $('helpBtn').classList.toggle('active', !helpPanel.hidden);
+    scheduleZoomBtn();
   });
 
   /* 필터 강도 — 끄는 동안 바로 반영, 손을 떼면 히스토리 한 단계 */
@@ -2279,6 +2434,21 @@
   window.addEventListener('pointercancel', endCompare);
   view.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
+  /* 크게 보기 */
+  zoomBtn.addEventListener('click', openZoom);
+  $('zoomClose').addEventListener('click', closeZoom);
+  zoomBox.addEventListener('click', function (e) { if (e.target === zoomBox) closeZoom(); });
+  zoomImg.addEventListener('pointerdown', function (e) {
+    if (e && e.cancelable) e.preventDefault();
+    zoomShowOriginal();
+  });
+  window.addEventListener('pointerup', zoomShowFiltered);
+  window.addEventListener('pointercancel', zoomShowFiltered);
+  zoomImg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') closeZoom();
+  });
+
   /* 자르기 */
   cropBtn.addEventListener('click', openCrop);
   $('cropApply').addEventListener('click', applyCrop);
@@ -2319,10 +2489,20 @@
 
   window.addEventListener('resize', function () {
     if (cropping) { layoutCropLayer(); drawCropBox(); }
+    scheduleZoomBtn();
   });
   window.addEventListener('orientationchange', function () {
     if (cropping) setTimeout(function () { layoutCropLayer(); drawCropBox(); }, 250);
+    setTimeout(scheduleZoomBtn, 260);
   });
+  /* 패널 높이·사진 크기가 바뀌면 버튼도 사진 모서리를 따라간다 */
+  if (window.ResizeObserver) {
+    try {
+      var zoomRO = new ResizeObserver(function () { scheduleZoomBtn(); });
+      zoomRO.observe(view);
+      if (stageEl) zoomRO.observe(stageEl);
+    } catch (_) { }
+  }
 
   /* ============================================================
      초기화
@@ -2357,6 +2537,8 @@
         canvas: ed ? { w: ed.W, h: ed.H } : null,
         cropping: cropping,
         comparing: comparing,
+        zooming: zoomOpen,
+        zoomOriginal: zoomShowingOrig,
         history: { len: history.length, idx: hIdx }
       };
     }
