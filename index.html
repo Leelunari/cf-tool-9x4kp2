@@ -177,14 +177,17 @@
 
   /* 필터 칩 */
   #filterBar{
-    display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    flex:0 0 auto;
+    display:flex;align-items:flex-start;gap:7px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
     padding:1px 1px 2px;margin:0 -1px;
+    height:78px;
     scrollbar-width:none;
   }
   #filterBar::-webkit-scrollbar{display:none}
   .chip{
-    flex:0 0 auto;width:62px;appearance:none;border:none;background:transparent;padding:0;
-    display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;
+    flex:0 0 auto;width:62px;height:76px;appearance:none;border:none;background:transparent;padding:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;cursor:pointer;
   }
   .chip .ph{
     width:54px;height:54px;border-radius:14px;overflow:hidden;background:#0a0908;
@@ -193,7 +196,8 @@
   }
   .chip img{width:100%;height:100%;object-fit:cover;display:block}
   .chip .nm{
-    font-size:10.5px;line-height:1.2;color:var(--muted);font-weight:600;letter-spacing:-.3px;
+    display:block;height:15px;
+    font-size:10.5px;line-height:15px;color:var(--muted);font-weight:600;letter-spacing:-.3px;
     text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62px;
   }
   .chip.active .ph{border-color:var(--accent);box-shadow:0 0 0 1px rgba(244,217,168,.35),0 4px 14px rgba(0,0,0,.4)}
@@ -401,6 +405,7 @@
     letter-spacing:-.2px;white-space:nowrap;
   }
   .stab.active{background:var(--accent-dim);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(244,217,168,.28)}
+  .stab:disabled{opacity:.38;cursor:default}
   .preview{
     background:#0a0908;border:1px solid var(--line);border-radius:14px;overflow:hidden;
     display:flex;align-items:center;justify-content:center;max-height:38dvh;
@@ -1218,7 +1223,10 @@
       thumbsWrap.appendChild(b);
     }
     if (applyAllBtn) applyAllBtn.hidden = docs.length < 2;
-    if (tabAll) tabAll.textContent = '전체 사진 (' + docs.length + '장)';
+    if (tabAll) {
+      tabAll.textContent = '전체 사진 (' + docs.length + '장)';
+      tabAll.disabled = docs.length < 2;
+    }
   }
 
   function refreshActiveThumb() {
@@ -1780,6 +1788,7 @@
   }
 
   function setSheetScope(scope) {
+    if (scope === 'all' && docs.length < 2) scope = 'one';
     var tabs = sheetTabs.querySelectorAll('.stab');
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].classList.toggle('active', tabs[i].getAttribute('data-scope') === scope);
