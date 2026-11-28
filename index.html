@@ -215,13 +215,17 @@
   .zoom-btn span{line-height:1}
   .zoom-btn:active{transform:scale(.96);background:var(--accent-soft)}
 
-  /* ---------- 크게 보기 (전체화면 라이트박스) ---------- */
+  /* ---------- 크게 보기 (전체화면 라이트박스 + 하단 필터 조절) ---------- */
   #zoomBox{
     position:fixed;inset:0;z-index:80;
-    background:radial-gradient(circle at 50% 38%,#3b2c1d 0%,#1d1610 68%,#140f0a 100%);
-    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 34%,#3b2c1d 0%,#1d1610 68%,#140f0a 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
     padding:calc(env(safe-area-inset-top) + 10px) 8px calc(env(safe-area-inset-bottom) + 10px);
     -webkit-user-select:none;user-select:none;
+  }
+  #zoomStage{
+    flex:1 1 auto;min-height:0;width:100%;
+    display:flex;align-items:flex-end;justify-content:center;position:relative;
   }
   #zoomImg{
     max-width:100%;max-height:100%;width:auto;height:auto;display:block;
@@ -238,15 +242,74 @@
   }
   #zoomClose:active{background:rgba(253,246,234,.32)}
   #zoomBadge{
-    position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 58px);transform:translateX(-50%);
+    position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
     background:rgba(253,246,234,.95);border:1px solid var(--accent-line);color:var(--accent-ink);
     font-size:11.5px;font-weight:700;letter-spacing:.2px;padding:5px 13px;border-radius:999px;
     z-index:2;
   }
   #zoomHint{
-    position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);
-    margin:0;text-align:center;color:rgba(255,246,230,.72);font-size:11.5px;
-    letter-spacing:-.1px;line-height:1.5;pointer-events:none;z-index:2;
+    flex:0 0 auto;margin:0;text-align:center;color:rgba(255,246,230,.66);font-size:11px;
+    letter-spacing:-.1px;line-height:1.35;pointer-events:none;
+  }
+
+  /* 크게 보기 안에서 바로 만지는 필터 조절 바 (반투명 유리) */
+  #zoomPanel{
+    flex:0 0 auto;width:100%;max-width:560px;
+    background:rgba(40,29,20,.78);
+    border:1px solid rgba(255,243,220,.20);
+    border-radius:18px;
+    -webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);
+    box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,243,220,.12);
+    padding:7px 12px 9px;
+  }
+  #zoomPanel .zhead{display:flex;align-items:center;gap:7px;min-height:28px}
+  #zoomPanel .ztitle{font-size:11.5px;font-weight:800;color:#fff6e6;letter-spacing:-.2px}
+  #zoomPanel .zchip{
+    min-width:0;max-width:46%;padding:3px 9px;border-radius:999px;
+    background:linear-gradient(165deg,#fff7e6,#fbe2b0 55%,#f2c877);
+    color:#5a3a12;font-size:10.5px;font-weight:800;letter-spacing:-.3px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #zoomPanel .zfold{
+    margin-left:auto;appearance:none;cursor:pointer;min-height:28px;
+    display:flex;align-items:center;gap:4px;padding:0 11px;
+    border-radius:999px;border:1px solid rgba(255,243,220,.26);
+    background:rgba(253,246,234,.12);color:#fff3dc;
+    font-size:11px;font-weight:700;font-family:inherit;letter-spacing:-.2px;
+  }
+  #zoomPanel .zfold:active{background:rgba(253,246,234,.24)}
+  #zoomPanel .zfold .caret{display:inline-block;transition:transform .16s ease}
+  #zoomPanel.folded .zfold .caret{transform:rotate(-90deg)}
+  #zoomPanel .zbody{display:flex;flex-direction:column;gap:1px;padding-top:3px}
+  #zoomPanel.folded .zbody{display:none}
+  #zoomPanel .zrow{display:flex;align-items:center;gap:8px;height:31px}
+  #zoomPanel .zrow label{
+    font-size:11px;color:rgba(255,246,230,.9);font-weight:700;letter-spacing:-.2px;min-width:36px;
+  }
+  #zoomPanel .zrow input[type=range]{
+    flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:26px;background:transparent;margin:0;
+  }
+  #zoomPanel .zrow input[type=range]::-webkit-slider-runnable-track{
+    height:4px;border-radius:99px;background:rgba(255,243,220,.26);
+  }
+  #zoomPanel .zrow input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:19px;height:19px;border-radius:50%;
+    background:radial-gradient(circle at 34% 30%,#fffdf6,#fbe3b4 55%,#eab963);
+    border:1px solid rgba(198,146,60,.7);box-shadow:0 2px 7px rgba(0,0,0,.42);
+    margin-top:-7.5px;
+  }
+  #zoomPanel .zrow input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:rgba(255,243,220,.26)}
+  #zoomPanel .zrow input[type=range]::-moz-range-thumb{
+    width:19px;height:19px;border-radius:50%;border:1px solid rgba(198,146,60,.7);
+    background:radial-gradient(circle at 34% 30%,#fffdf6,#fbe3b4 55%,#eab963);
+  }
+  #zoomPanel .zval{
+    font-size:11px;font-weight:800;color:#fff6e6;min-width:32px;text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  @media (max-height:700px){
+    #zoomPanel .zrow{height:28px}
+    #zoomHint{display:none}
   }
 
   .panel{
@@ -457,12 +520,12 @@
   }
   #busy.open{display:flex}
   .spinner{
-    width:34px;height:34px;border-radius:50%;
-    border:3px solid rgba(221,162,73,.22);border-top-color:var(--accent-strong);
+    width:40px;height:40px;border-radius:50%;
+    border:3.5px solid rgba(221,162,73,.22);border-top-color:var(--accent-strong);
     animation:spin .9s linear infinite;
   }
   @keyframes spin{to{transform:rotate(360deg)}}
-  #busyText{font-size:13.5px;color:var(--text2);font-weight:600}
+  #busyText{font-size:15px;color:var(--text);font-weight:800;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
 
   #toast{
     position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
@@ -476,22 +539,22 @@
   body.editing #toast.open{transform:translate(-50%,0)}
   body.multi #toast{top:calc(env(safe-area-inset-top) + 140px)}
 
-  /* 저장 완료 팝업 (2초, 가운데 정렬) */
+  /* 저장 완료 팝업 (2초, 화면 가운데보다 살짝 아래) */
   #savedToast{
-    position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 66px);
-    transform:translate(-50%,-10px);
+    position:fixed;left:50%;top:54%;
+    transform:translate(-50%,calc(-50% + 14px)) scale(.96);
     background:var(--panel);border:1px solid var(--accent-line);
-    color:var(--text);padding:12px 18px;border-radius:16px;
-    font-size:13.5px;font-weight:700;letter-spacing:-.2px;line-height:1.5;
-    text-align:center;white-space:pre-line;max-width:86%;
+    color:var(--text);padding:16px 24px;border-radius:18px;
+    font-size:15.5px;font-weight:800;letter-spacing:-.3px;line-height:1.5;
+    text-align:center;white-space:pre-line;max-width:88%;min-width:172px;
     opacity:0;pointer-events:none;z-index:90;
-    box-shadow:0 16px 34px rgba(120,88,44,.18);
-    transition:opacity .16s ease,transform .16s ease;
+    box-shadow:0 20px 44px rgba(120,88,44,.26);
+    transition:opacity .16s ease,transform .18s ease;
   }
-  #savedToast.open{opacity:1;transform:translate(-50%,0)}
+  #savedToast.open{opacity:1;transform:translate(-50%,-50%) scale(1)}
   #savedToast.fail{border-color:rgba(193,87,63,.4);background:#fdf1ec;color:#8c3a2a}
   #savedToast .msg{display:block;text-align:center}
-  body.multi #savedToast{top:calc(env(safe-area-inset-top) + 138px)}
+  body.multi #savedToast{top:54%}
 
   /* ---------- 저장 시트 ---------- */
   #sheet{
@@ -591,7 +654,7 @@
   <h3>편집</h3>
   <ol>
     <li><b>꾹 눌러 원본 비교</b> — 사진을 손가락으로 누르고 있는 동안만 필터를 뺀 원본이 보입니다.</li>
-    <li><b>크게 보기</b> — 사진 우상단의 <b>크게 보기</b> 버튼을 누르면 지금 색감 그대로 화면 가득 크게 봅니다. 크게 연 화면에서도 꾹 누르면 원본, 바깥이나 <b>✕</b>를 누르면 돌아옵니다.</li>
+    <li><b>크게 보기</b> — 사진 우상단의 <b>크게 보기</b> 버튼을 누르면 지금 색감 그대로 화면 가득 크게 봅니다. 크게 연 화면 <b>아래 조절 바</b>에서 필터 강도·밝기·따뜻함·대비를 바로 바꾸고 큰 사진으로 확인할 수 있고(접기/펼치기), 바꾼 값은 닫으면 편집 화면에도 그대로 남습니다. 크게 연 화면에서도 꾹 누르면 원본, 바깥이나 <b>✕</b>를 누르면 돌아옵니다.</li>
     <li><b>전체 사진에 적용</b> — 지금 사진의 필터·강도·밝기·따뜻함·대비를 불러온 사진 모두에 한 번에 넣습니다.</li>
     <li><b>&lt; / &gt;</b> — 필터 변경·전체 적용·자르기·회전·초기화를 한 단계씩 되돌리거나 다시 살립니다(60단계).</li>
     <li><b>자르기</b> — 자유/1:1/4:5/9:16/16:9 비율로 자르고, <b>회전</b>·<b>좌우반전</b>도 여기서 합니다.</li>
@@ -602,7 +665,7 @@
     <li>저장을 누르고 <b>현재 사진만</b> 또는 <b>전체 사진</b>을 고릅니다.</li>
     <li><b>📱 사진 앱 저장</b>을 누르면 아이폰 공유 시트가 열립니다. <b>이미지 저장</b>을 고르면 사진 앱에 들어갑니다.</li>
     <li>공유 시트가 열리지 않으면, 화면에 뜬 이미지를 <b>길게 눌러 '사진에 저장'</b>을 고르세요.</li>
-    <li>저장이 끝나면 <b>저장이 완료되었어요</b> 팝업이 2초 동안 나타납니다.</li>
+    <li>저장을 누르면 <b>저장 중…</b> 표시와 함께 이미지를 만들고, 다 되면 저장 창이 열립니다. 저장이 끝나면 <b>저장이 완료되었어요</b> 팝업이 2초 동안 나타납니다.</li>
   </ol>
   <p class="sub">필터·강도·밝기·따뜻함·대비는 웹을 닫기 전까지 새 사진에도 같은 값으로 시작합니다. 이 페이지는 인터넷에 연결되지 않아도 동작하고, 사진은 기기 밖으로 전송되지 않습니다.</p>
 </div>
@@ -744,10 +807,41 @@
 </main>
 
 <div id="zoomBox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-  <img id="zoomImg" alt="필터를 적용한 사진 크게 보기">
-  <div id="zoomBadge" hidden>원본</div>
+  <div id="zoomStage">
+    <img id="zoomImg" alt="필터를 적용한 사진 크게 보기">
+    <div id="zoomBadge" hidden>원본</div>
+  </div>
   <button id="zoomClose" aria-label="크게 보기 닫기">✕</button>
   <p id="zoomHint">꾹 누르면 원본 · 바깥을 누르면 닫혀요</p>
+  <div id="zoomPanel">
+    <div class="zhead">
+      <span class="ztitle">필터 조절</span>
+      <span class="zchip" id="zoomFilterName">생크림 한스푼</span>
+      <button class="zfold" id="zoomFold" aria-expanded="true" aria-controls="zoomBody"><span id="zoomFoldTxt">접기</span> <span class="caret">▾</span></button>
+    </div>
+    <div class="zbody" id="zoomBody">
+      <div class="zrow">
+        <label for="zStrength">강도</label>
+        <input id="zStrength" type="range" min="0" max="100" step="1" value="50" aria-label="필터 강도">
+        <span class="zval" id="zStrengthVal">50%</span>
+      </div>
+      <div class="zrow">
+        <label for="zBright">밝기</label>
+        <input id="zBright" type="range" min="-30" max="30" step="1" value="0" aria-label="밝기">
+        <span class="zval" id="zBrightVal">0</span>
+      </div>
+      <div class="zrow">
+        <label for="zWarm">따뜻함</label>
+        <input id="zWarm" type="range" min="-30" max="30" step="1" value="0" aria-label="따뜻함">
+        <span class="zval" id="zWarmVal">0</span>
+      </div>
+      <div class="zrow">
+        <label for="zContrast">대비</label>
+        <input id="zContrast" type="range" min="-30" max="30" step="1" value="0" aria-label="대비">
+        <span class="zval" id="zContrastVal">0</span>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="busy"><div class="spinner"></div><div id="busyText">처리 중…</div></div>
@@ -955,8 +1049,22 @@
   var thumbsWrap = $('thumbs');
   var zoomBtn = $('zoomBtn');
   var zoomBox = $('zoomBox');
+  var zoomStage = $('zoomStage');
   var zoomImg = $('zoomImg');
   var zoomBadge = $('zoomBadge');
+  var zoomPanel = $('zoomPanel');
+  var zoomBody = $('zoomBody');
+  var zoomFold = $('zoomFold');
+  var zoomFoldTxt = $('zoomFoldTxt');
+  var zoomFilterName = $('zoomFilterName');
+  var zStrengthInput = $('zStrength');
+  var zStrengthVal = $('zStrengthVal');
+  var zBrightInput = $('zBright');
+  var zBrightVal = $('zBrightVal');
+  var zWarmInput = $('zWarm');
+  var zWarmVal = $('zWarmVal');
+  var zContrastInput = $('zContrast');
+  var zContrastVal = $('zContrastVal');
   var stageEl = document.querySelector('.stage');
   var savedEl = $('savedToast');
   var savedMsgEl = savedEl ? savedEl.querySelector('.msg') : null;
@@ -1496,6 +1604,7 @@
     contrastInput.value = String(ct);
     contrastVal.textContent = (ct > 0 ? '+' : '') + ct;
     setActiveChip(c.fid);
+    syncZoomControls();
   }
 
   var thumbTimer = 0;
@@ -1588,6 +1697,72 @@
     try { return canvas.toDataURL('image/jpeg', 0.94); } catch (_) { return ''; }
   }
 
+  function signed(v) { return (v > 0 ? '+' : '') + v; }
+
+  /* 크게 보기 안 조절 바를 지금 설정값에 맞춘다 */
+  function syncZoomControls() {
+    var d = curDoc();
+    if (!d || !zStrengthInput) return;
+    var c = d.cfg;
+    zStrengthInput.value = String(c.strength);
+    zStrengthVal.textContent = c.strength + '%';
+    zBrightInput.value = String(c.bright);
+    zBrightVal.textContent = signed(c.bright);
+    zWarmInput.value = String(c.warm);
+    zWarmVal.textContent = signed(c.warm);
+    var ct = c.contrast || 0;
+    zContrastInput.value = String(ct);
+    zContrastVal.textContent = signed(ct);
+    var f = FILTER_BY_ID[c.fid];
+    zoomFilterName.textContent = f ? f.name : '원본';
+  }
+
+  /* 크게 보기 안에서 값을 바꾸면 큰 사진에 바로 반영 (프레임당 1번) */
+  var zoomLiveRaf = 0;
+  function zoomLive() {
+    if (zoomLiveRaf) return;
+    var run = function () {
+      zoomLiveRaf = 0;
+      if (!zoomOpen || !ed) return;
+      renderLook();
+      paintView(false);
+      var url = zoomUrl(ed.out);
+      if (!url) return;
+      zoomFilteredUrl = url;
+      zoomOrigUrl = '';
+      if (zoomShowingOrig) { zoomShowingOrig = false; zoomBadge.hidden = true; }
+      zoomImg.src = url;
+      scheduleThumb();
+    };
+    try { zoomLiveRaf = requestAnimationFrame(run); }
+    catch (_) { zoomLiveRaf = 0; setTimeout(run, 16); }
+  }
+
+  /* 슬라이더를 만지는 동안: 값만 바꾸고 큰 사진에 바로 반영 */
+  function zoomCfgInput(input, key, valEl) {
+    var d = curDoc();
+    if (!d || !zoomOpen) return;
+    var v = parseInt(input.value, 10);
+    if (isNaN(v)) return;
+    d.cfg[key] = v;
+    valEl.textContent = (key === 'strength') ? v + '%' : signed(v);
+    syncSessionFromCurrent();
+    refreshHistoryUI();
+    zoomLive();
+  }
+
+  /* 손을 떼면 메인 편집 화면·첩·히스토리까지 한 번에 동기화 (히스토리 1단계) */
+  function zoomCfgCommit() {
+    if (!curDoc()) return;
+    afterCfgChange(true);
+  }
+
+  function bindZoomSlider(input, key, valEl) {
+    if (!input) return;
+    input.addEventListener('input', function () { zoomCfgInput(input, key, valEl); });
+    input.addEventListener('change', zoomCfgCommit);
+  }
+
   /* 버튼을 사진 우상단 모서리에 붙인다 (사진이 작아도 사진 옆에 붙어 있게) */
   function positionZoomBtn() {
     if (!zoomBtn || !stageEl || !ed) return;
@@ -1622,6 +1797,7 @@
     zoomShowingOrig = false;
     zoomBadge.hidden = true;
     zoomImg.src = url;
+    syncZoomControls();                            // 조절 바를 지금 값으로
     zoomBox.hidden = false;
     zoomOpen = true;
     document.body.classList.add('zooming');
@@ -2005,7 +2181,8 @@
   function openSheet() {
     var d = curDoc();
     if (!d) return;
-    busy(true, '저장할 이미지를 만드는 중…');
+    if (busyEl.classList.contains('open')) return;   // 저장 중 중복 클릭 방지
+    busy(true, '저장 중…');
     sleep(40).then(function () {
       var canvas = exportCanvasFor(d);
       var pvUrl = makePreview(canvas);
@@ -2107,7 +2284,8 @@
 
   function shareAllDocs() {
     if (docs.length < 2) return;
-    busy(true, '사진 ' + docs.length + '장을 준비하는 중…');
+    if (busyEl.classList.contains('open')) return;
+    busy(true, '저장 중…');
     buildExportBlobs('image/jpeg', 0.94, function (blobs) {
       busy(false);
       var files = [];
@@ -2131,13 +2309,14 @@
         }
       } catch (_) { showSavedFail(); }
     }, function (n, total) {
-      busy(true, '사진 ' + n + '/' + total + ' 준비 중…');
+      busy(true, '저장 중… (' + n + '/' + total + ')');
     });
   }
 
   function downloadAllDocs(type, q) {
     if (docs.length < 2) return;
-    busy(true, '사진 ' + docs.length + '장을 저장하는 중…');
+    if (busyEl.classList.contains('open')) return;
+    busy(true, '저장 중…');
     buildExportBlobs(type, q, function (blobs) {
       var i = 0, ok = 0;
       function step() {
@@ -2168,7 +2347,7 @@
       }
       step();
     }, function (n, total) {
-      busy(true, '사진 ' + n + '/' + total + ' 저장 중…');
+      busy(true, '저장 중… (' + n + '/' + total + ')');
     });
   }
 
@@ -2438,6 +2617,7 @@
   zoomBtn.addEventListener('click', openZoom);
   $('zoomClose').addEventListener('click', closeZoom);
   zoomBox.addEventListener('click', function (e) { if (e.target === zoomBox) closeZoom(); });
+  zoomStage.addEventListener('click', function (e) { if (e.target === zoomStage) closeZoom(); });
   zoomImg.addEventListener('pointerdown', function (e) {
     if (e && e.cancelable) e.preventDefault();
     zoomShowOriginal();
@@ -2445,6 +2625,17 @@
   window.addEventListener('pointerup', zoomShowFiltered);
   window.addEventListener('pointercancel', zoomShowFiltered);
   zoomImg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  /* 크게 보기 안 조절 바 — 강도·밝기·따뜻함·대비 / 접기·펼치기 */
+  bindZoomSlider(zStrengthInput, 'strength', zStrengthVal);
+  bindZoomSlider(zBrightInput, 'bright', zBrightVal);
+  bindZoomSlider(zWarmInput, 'warm', zWarmVal);
+  bindZoomSlider(zContrastInput, 'contrast', zContrastVal);
+  zoomFold.addEventListener('click', function () {
+    var folded = !zoomPanel.classList.contains('folded');
+    zoomPanel.classList.toggle('folded', folded);
+    zoomFold.setAttribute('aria-expanded', folded ? 'false' : 'true');
+    zoomFoldTxt.textContent = folded ? '펼치기' : '접기';
+  });
   window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'Esc') closeZoom();
   });
