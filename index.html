@@ -307,8 +307,17 @@
     font-size:11px;font-weight:800;color:#fff6e6;min-width:32px;text-align:right;
     font-variant-numeric:tabular-nums;
   }
+  #zoomPanel .zauto{
+    flex:0 0 auto;appearance:none;cursor:pointer;min-height:22px;padding:0 9px;
+    border-radius:999px;border:1px solid rgba(255,243,220,.26);
+    background:rgba(253,246,234,.12);color:#fff3dc;
+    font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.2px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #zoomPanel .zauto:active{background:rgba(253,246,234,.26)}
   @media (max-height:700px){
-    #zoomPanel .zrow{height:28px}
+    #zoomPanel .zrow{height:26px}
+    #zoomPanel .zauto{min-height:21px}
     #zoomHint{display:none}
   }
 
@@ -384,6 +393,15 @@
     font-size:12px;color:var(--text);min-width:34px;text-align:right;font-variant-numeric:tabular-nums;
     font-weight:600;
   }
+  .slider-row .autobtn{
+    flex:0 0 auto;appearance:none;cursor:pointer;
+    height:26px;padding:0 10px;border-radius:999px;
+    border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);
+    font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:-.2px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .slider-row .autobtn:active{background:var(--accent);}
+  .skinrow{padding-top:1px}
 
   .btn{
     appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--text);
@@ -648,14 +666,15 @@
   <ol>
     <li><b>필터 칩</b> — 사진 위에 얹을 색감을 고릅니다. 칩 줄은 위아래로 흔들리지 않고 <b>좌우로만</b> 밀립니다. <b>원본</b>을 누르면 필터가 꺼집니다.</li>
     <li><b>필터 강도</b> — 0~100%. 처음엔 <b>50%</b>로 시작하고, 올릴수록 색감이 진해집니다.</li>
-    <li><b>미세 보정</b> — 밝기·따뜻함·대비(-30~+30)를 따로 조절합니다.</li>
-    <li><b>설정 리셋</b> — 필터는 그대로 두고 강도 50%, 밝기 0, 따뜻함 0, 대비 0으로 되돌립니다.</li>
+    <li><b>미세 보정</b> — 밝기·따뜻함·대비(-30~+30)와 <b>피부 보정</b>(0~100%)을 따로 조절합니다.</li>
+    <li><b>피부 보정</b> — 피부 영역만 자동으로 찾아 모공·잔잡티만 매끈하게 정돈하고 톤을 뽀얗게 올립니다. 눈·속눈썹·눈썹·마스크 결 같은 가장자리는 그대로 살아 있습니다. 옆의 <b>자동</b>을 누르면 사진을 살펴 알맞은 강도(45~70%)를 넣어 줍니다.</li>
+    <li><b>설정 리셋</b> — 필터는 그대로 두고 강도 50%, 밝기 0, 따뜻함 0, 대비 0, 피부 보정 0으로 되돌립니다.</li>
   </ol>
   <h3>편집</h3>
   <ol>
     <li><b>꾹 눌러 원본 비교</b> — 사진을 손가락으로 누르고 있는 동안만 필터를 뺀 원본이 보입니다.</li>
-    <li><b>크게 보기</b> — 사진 우상단의 <b>크게 보기</b> 버튼을 누르면 지금 색감 그대로 화면 가득 크게 봅니다. 크게 연 화면 <b>아래 조절 바</b>에서 필터 강도·밝기·따뜻함·대비를 바로 바꾸고 큰 사진으로 확인할 수 있고(접기/펼치기), 바꾼 값은 닫으면 편집 화면에도 그대로 남습니다. 크게 연 화면에서도 꾹 누르면 원본, 바깥이나 <b>✕</b>를 누르면 돌아옵니다.</li>
-    <li><b>전체 사진에 적용</b> — 지금 사진의 필터·강도·밝기·따뜻함·대비를 불러온 사진 모두에 한 번에 넣습니다.</li>
+    <li><b>크게 보기</b> — 사진 우상단의 <b>크게 보기</b> 버튼을 누르면 지금 색감 그대로 화면 가득 크게 봅니다. 크게 연 화면 <b>아래 조절 바</b>에서 필터 강도·밝기·따뜻함·대비·피부 보정을 바로 바꾸고 큰 사진으로 확인할 수 있고(접기/펼치기), 바꾼 값은 닫으면 편집 화면에도 그대로 남습니다. 크게 연 화면에서도 꾹 누르면 원본, 바깥이나 <b>✕</b>를 누르면 돌아옵니다.</li>
+    <li><b>전체 사진에 적용</b> — 지금 사진의 필터·강도·밝기·따뜻함·대비·피부 보정을 불러온 사진 모두에 한 번에 넣습니다.</li>
     <li><b>&lt; / &gt;</b> — 필터 변경·전체 적용·자르기·회전·초기화를 한 단계씩 되돌리거나 다시 살립니다(60단계).</li>
     <li><b>자르기</b> — 자유/1:1/4:5/9:16/16:9 비율로 자르고, <b>회전</b>·<b>좌우반전</b>도 여기서 합니다.</li>
     <li><b>초기화</b> — 자르기·회전·반전과 필터를 모두 처음 상태로 되돌립니다. <b>&lt;</b>로 되돌릴 수 있습니다.</li>
@@ -667,7 +686,7 @@
     <li>공유 시트가 열리지 않으면, 화면에 뜬 이미지를 <b>길게 눌러 '사진에 저장'</b>을 고르세요.</li>
     <li>저장을 누르면 <b>저장 중…</b> 표시와 함께 이미지를 만들고, 다 되면 저장 창이 열립니다. 저장이 끝나면 <b>저장이 완료되었어요</b> 팝업이 2초 동안 나타납니다.</li>
   </ol>
-  <p class="sub">필터·강도·밝기·따뜻함·대비는 웹을 닫기 전까지 새 사진에도 같은 값으로 시작합니다. 이 페이지는 인터넷에 연결되지 않아도 동작하고, 사진은 기기 밖으로 전송되지 않습니다.</p>
+  <p class="sub">필터·강도·밝기·따뜻함·대비·피부 보정은 웹을 닫기 전까지 새 사진에도 같은 값으로 시작합니다. 이 페이지는 인터넷에 연결되지 않아도 동작하고, 사진은 기기 밖으로 전송되지 않습니다.</p>
 </div>
 
 <main>
@@ -685,6 +704,7 @@
     <ul class="facts">
       <li><span class="tick">✓</span><span><span class="k">7가지 크림 필터</span> — 생크림·살구버터·딸기버터·솜사탕·하이엔드·햇살·모닝필름</span></li>
       <li><span class="tick">✓</span><span><span class="k">꾹 눌러 원본 비교</span> — 누르고 있는 동안만 필터 전 사진을 봅니다.</span></li>
+      <li><span class="tick">✓</span><span><span class="k">피부 보정</span> — 피부만 매끈하게, 눈·속눈썹 결은 그대로. <b>자동</b> 버튼으로 한 번에.</span></li>
       <li><span class="tick">✓</span><span><span class="k">크게 보기</span> — 사진 우상단 버튼으로 화면 가득 미리 봅니다.</span></li>
       <li><span class="tick">✓</span><span><span class="k">여러 장 한 번에</span> — 사진마다 따로, 또는 전체에 한 번에 적용.</span></li>
       <li><span class="tick">✓</span><span><span class="k">인터넷 없이 동작</span> — 비행기 모드에서도 그대로 쓸 수 있어요.</span></li>
@@ -765,6 +785,12 @@
           <input id="contrast" type="range" min="-30" max="30" step="1" value="0">
           <span class="val" id="contrastVal">0</span>
         </div>
+        <div class="slider-row skinrow">
+          <label for="skin">피부 보정</label>
+          <input id="skin" type="range" min="0" max="100" step="1" value="0">
+          <span class="val" id="skinVal">0%</span>
+          <button class="autobtn" id="skinAuto" type="button" aria-label="피부 보정 자동 맞춤" title="사진을 보고 알맞은 강도를 자동으로">자동</button>
+        </div>
       </div>
       <button class="btn" id="applyAll" hidden>전체 사진에 적용</button>
       <div class="actions" id="editActions">
@@ -839,6 +865,12 @@
         <label for="zContrast">대비</label>
         <input id="zContrast" type="range" min="-30" max="30" step="1" value="0" aria-label="대비">
         <span class="zval" id="zContrastVal">0</span>
+      </div>
+      <div class="zrow zskinrow">
+        <label for="zSkin">피부</label>
+        <input id="zSkin" type="range" min="0" max="100" step="1" value="0" aria-label="피부 보정">
+        <span class="zval" id="zSkinVal">0%</span>
+        <button class="zauto" id="zSkinAuto" type="button">자동</button>
       </div>
     </div>
   </div>
@@ -931,7 +963,8 @@
   function snapCfg(c) {
     return {
       fid: c.fid, strength: c.strength, bright: c.bright, warm: c.warm,
-      contrast: (c.contrast == null ? 0 : c.contrast)
+      contrast: (c.contrast == null ? 0 : c.contrast),
+      skin: (c.skin == null ? 0 : c.skin)
     };
   }
 
@@ -985,7 +1018,7 @@
   var FILTER_BY_ID = {};
   for (var fi = 0; fi < FILTERS.length; fi++) FILTER_BY_ID[FILTERS[fi].id] = FILTERS[fi];
 
-  var DEFAULT_CFG = { fid: 'cream', strength: 50, bright: 0, warm: 0, contrast: 0 };
+  var DEFAULT_CFG = { fid: 'cream', strength: 50, bright: 0, warm: 0, contrast: 0, skin: 0 };
 
   /* ============================================================
      상태
@@ -1017,6 +1050,9 @@
   var warmVal = $('warmVal');
   var contrastInput = $('contrast');
   var contrastVal = $('contrastVal');
+  var skinInput = $('skin');
+  var skinVal = $('skinVal');
+  var skinAutoBtn = $('skinAuto');
   var filterBar = $('filterBar');
   var tweakToggle = $('tweakToggle');
   var tweakPanel = $('tweakPanel');
@@ -1065,6 +1101,9 @@
   var zWarmVal = $('zWarmVal');
   var zContrastInput = $('zContrast');
   var zContrastVal = $('zContrastVal');
+  var zSkinInput = $('zSkin');
+  var zSkinVal = $('zSkinVal');
+  var zSkinAutoBtn = $('zSkinAuto');
   var stageEl = document.querySelector('.stage');
   var savedEl = $('savedToast');
   var savedMsgEl = savedEl ? savedEl.querySelector('.msg') : null;
@@ -1234,7 +1273,226 @@
     try { c.width = 1; c.height = 1; } catch (_) { }
   }
 
-  /* photoCanvas → outCanvas 에 현재 셋팅의 색감을 입힌다 */
+  /* ============================================================
+     피부 보정 (오프라인)
+     1) 피부 영역 자동 감지 — YCbCr 대역 + 채도/휘도 조건을 0~1 연속 가중치로.
+        어두운 픽셀(눈동자·속눈썹·눈썹·머리)과 밝고 무채색인 영역(흰 마스크·치아·흰자위)은 제외.
+     2) 경계 보존 스무딩 — Fast Guided Filter(He & Sun 2015). 계수(a,b)는 축소본에서
+        박스 필터(O(1))로 계산해 올리고, 가이드는 **원본 해상도**를 써서
+        속눈썹·눈썹·눈·마스크 결 같은 에지는 번지지 않게 둔다.
+     3) 마스크 안에서만 스무딩 + 은은한 톤업(명도 살짝↑, 노란기/붉은기 균일화).
+     결과는 사진 캔버스에 캐시해 슬라이더를 만지는 동안에는 다시 계산하지 않는다.
+     ============================================================ */
+  var SKIN_SUB = 4;         // 계수 계산용 축소 배율
+  var SKIN_EPS = 0.006;     // 가이드 분산 임계값 — 작을수록 결을 많이 남기고, 클수록 매끈
+  var SKIN_RFRAC = 0.0068;  // 스무딩 반경 = 사진 짧은 변 × 이 값
+  var SKIN_GAIN = [1.035, 1.085, 1.165];  // 톤업 채널 게인(명도↑ · 노란기↓)
+
+  function smoothBand(x, a, b) {
+    var t = (x - a) / (b - a);
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return t * t * (3 - 2 * t);
+  }
+
+  /* a~b 에서 0→1, c~d 에서 1→0 인 사다리꼴 대역 */
+  function skinBand(x, a, b, c, d) {
+    return smoothBand(x, a, b) * (1 - smoothBand(x, c, d));
+  }
+
+  /* 박스 평균 (가장자리는 잘라낸 평균) — 분리형 슬라이딩 윈도우, O(N) */
+  var boxTmp = null;
+  function boxBlur(src, w, h, r, dst) {
+    var n = w * h;
+    if (r < 1) {
+      if (src !== dst) for (var q = 0; q < n; q++) dst[q] = src[q];
+      return dst;
+    }
+    if (!boxTmp || boxTmp.length < n) boxTmp = new Float32Array(n);
+    var tmp = boxTmp;
+    var x, y, row, sum, cnt, add, sub;
+    for (y = 0; y < h; y++) {
+      row = y * w;
+      sum = 0; cnt = 0;
+      for (x = 0; x <= r && x < w; x++) { sum += src[row + x]; cnt++; }
+      for (x = 0; x < w; x++) {
+        tmp[row + x] = sum / cnt;
+        add = x + r + 1;
+        sub = x - r;
+        if (add < w) { sum += src[row + add]; cnt++; }
+        if (sub >= 0) { sum -= src[row + sub]; cnt--; }
+      }
+    }
+    for (x = 0; x < w; x++) {
+      sum = 0; cnt = 0;
+      for (y = 0; y <= r && y < h; y++) { sum += tmp[y * w + x]; cnt++; }
+      for (y = 0; y < h; y++) {
+        dst[y * w + x] = sum / cnt;
+        add = y + r + 1;
+        sub = y - r;
+        if (add < h) { sum += tmp[add * w + x]; cnt++; }
+        if (sub >= 0) { sum -= tmp[sub * w + x]; cnt--; }
+      }
+    }
+    return dst;
+  }
+
+  /* 사진 캔버스 → 피부 마스크 · 스무딩 결과 · 분석값 (캔버스에 캐시) */
+  function skinCache(canvas) {
+    var W = canvas.width, H = canvas.height;
+    if (W < 8 || H < 8) return null;
+    var hit = canvas.__skin;
+    if (hit && hit.w === W && hit.h === H) return hit;
+
+    var data = canvas.__data;
+    if (!data || data.width !== W || data.height !== H) {
+      data = canvas.getContext('2d').getImageData(0, 0, W, H);
+      canvas.__data = data;
+    }
+    var src = data.data;
+
+    var bw = Math.max(8, Math.round(W / SKIN_SUB));
+    var bh = Math.max(8, Math.round(H / SKIN_SUB));
+    var n = bw * bh;
+    var sc = mkCanvas(bw, bh);
+    var sx = sc.getContext('2d');
+    sx.imageSmoothingEnabled = true;
+    sx.imageSmoothingQuality = 'high';
+    sx.drawImage(canvas, 0, 0, bw, bh);
+    var sd = sx.getImageData(0, 0, bw, bh).data;
+
+    /* ---- 1) 피부 마스크 (축소본) ---- */
+    var maskS = new Float32Array(n);
+    var chan = [new Float32Array(n), new Float32Array(n), new Float32Array(n)];
+    var sumY = 0, cntY = 0, i, p;
+    for (i = 0, p = 0; i < n; i++, p += 4) {
+      var r0 = sd[p], g0 = sd[p + 1], b0 = sd[p + 2];
+      var Y = 0.299 * r0 + 0.587 * g0 + 0.114 * b0;
+      var Cb = 128 - 0.168736 * r0 - 0.331264 * g0 + 0.5 * b0;
+      var Cr = 128 + 0.5 * r0 - 0.418688 * g0 - 0.081312 * b0;
+      var mx = r0 > g0 ? (r0 > b0 ? r0 : b0) : (g0 > b0 ? g0 : b0);
+      var mn = r0 < g0 ? (r0 < b0 ? r0 : b0) : (g0 < b0 ? g0 : b0);
+      var sat = mx > 0 ? (mx - mn) / mx : 0;
+      var wgt = skinBand(Cr, 132, 141, 174, 183) * skinBand(Cb, 74, 85, 127, 136)
+              * skinBand(Y, 42, 80, 244, 252)
+              * skinBand(sat, 0.09, 0.17, 0.60, 0.76)
+              * smoothBand(r0 - b0, 3, 17);
+      /* 밝으면서 무채색인 곳(흰 마스크·치아·흰자위·하이라이트)은 한 번 더 뺀다 */
+      wgt *= 1 - smoothBand(Y, 172, 208) * (1 - smoothBand(sat, 0.20, 0.32));
+      if (wgt < 0) wgt = 0; else if (wgt > 1) wgt = 1;
+      maskS[i] = wgt;
+      sumY += Y * wgt;
+      cntY += wgt;
+      chan[0][i] = r0 / 255;
+      chan[1][i] = g0 / 255;
+      chan[2][i] = b0 / 255;
+    }
+    boxBlur(maskS, bw, bh, 1, maskS);   // 경계 페더링
+
+    /* ---- 2) Fast Guided Filter 계수 (축소본에서 박스 필터) ---- */
+    var rs = Math.max(1, Math.round(Math.min(W, H) * SKIN_RFRAC / SKIN_SUB));
+    var As = [], Bs = [];
+    var varSum = 0, varN = 0;
+    var ch, k;
+    for (ch = 0; ch < 3; ch++) {
+      var I = chan[ch];
+      var I2 = new Float32Array(n);
+      for (k = 0; k < n; k++) I2[k] = I[k] * I[k];
+      var mI = new Float32Array(n), mII = new Float32Array(n);
+      boxBlur(I, bw, bh, rs, mI);
+      boxBlur(I2, bw, bh, rs, mII);
+      var ac = new Float32Array(n), bc = new Float32Array(n);
+      for (k = 0; k < n; k++) {
+        var v = mII[k] - mI[k] * mI[k];
+        if (v < 0) v = 0;
+        var aa = v / (v + SKIN_EPS);
+        ac[k] = aa;
+        bc[k] = mI[k] * (1 - aa);
+        if (ch === 1 && maskS[k] > 0.5) { varSum += Math.sqrt(v); varN++; }
+      }
+      var mA = new Float32Array(n), mB = new Float32Array(n);
+      boxBlur(ac, bw, bh, rs, mA);
+      boxBlur(bc, bw, bh, rs, mB);
+      As.push(mA);
+      Bs.push(mB);
+    }
+
+    /* ---- 3) 원본 해상도 가이드에 계수를 적용해 스무딩 + 톤업 ---- */
+    var q = new Uint8ClampedArray(W * H * 3);
+    var mask = new Uint8ClampedArray(W * H);
+    var vaA = [new Float32Array(bw), new Float32Array(bw), new Float32Array(bw)];
+    var vaB = [new Float32Array(bw), new Float32Array(bw), new Float32Array(bw)];
+    var vm = new Float32Array(bw);
+    var y, x, xi, x0, x1, fx, y0, y1, fy, yv, xv, r0i, r1i;
+    for (y = 0; y < H; y++) {
+      yv = (y + 0.5) * bh / H - 0.5;
+      if (yv < 0) yv = 0; else if (yv > bh - 1) yv = bh - 1;
+      y0 = yv | 0;
+      fy = yv - y0;
+      y1 = y0 + 1 < bh ? y0 + 1 : y0;
+      r0i = y0 * bw;
+      r1i = y1 * bw;
+      for (ch = 0; ch < 3; ch++) {
+        var A = As[ch], B = Bs[ch], Ar = vaA[ch], Br = vaB[ch];
+        for (xi = 0; xi < bw; xi++) {
+          Ar[xi] = A[r0i + xi] + (A[r1i + xi] - A[r0i + xi]) * fy;
+          Br[xi] = B[r0i + xi] + (B[r1i + xi] - B[r0i + xi]) * fy;
+        }
+      }
+      for (xi = 0; xi < bw; xi++) vm[xi] = maskS[r0i + xi] + (maskS[r1i + xi] - maskS[r0i + xi]) * fy;
+
+      var rowW = y * W;
+      for (x = 0; x < W; x++) {
+        xv = (x + 0.5) * bw / W - 0.5;
+        if (xv < 0) xv = 0; else if (xv > bw - 1) xv = bw - 1;
+        x0 = xv | 0;
+        fx = xv - x0;
+        x1 = x0 + 1 < bw ? x0 + 1 : x0;
+        var pi = rowW + x;
+        var mv = vm[x0] + (vm[x1] - vm[x0]) * fx;
+        mask[pi] = mv <= 0 ? 0 : (mv >= 1 ? 255 : (mv * 255) | 0);
+        var i3 = pi * 3, i4 = pi * 4;
+        for (ch = 0; ch < 3; ch++) {
+          var Ar2 = vaA[ch], Br2 = vaB[ch];
+          var av = Ar2[x0] + (Ar2[x1] - Ar2[x0]) * fx;
+          var bv = Br2[x0] + (Br2[x1] - Br2[x0]) * fx;
+          var qv = (av * (src[i4 + ch] / 255) + bv) * 255;
+          var gch = SKIN_GAIN[ch];
+          if (qv > 190) gch = 1 + (gch - 1) * (1 - 0.7 * Math.min(1, (qv - 190) / 55));
+          qv *= gch;
+          q[i3 + ch] = qv < 0 ? 0 : (qv > 255 ? 255 : qv);
+        }
+      }
+    }
+
+    var ratio = 0;
+    for (i = 0; i < n; i++) ratio += maskS[i];
+    ratio /= n;
+    hit = {
+      w: W, h: H, q: q, mask: mask,
+      ratio: ratio,
+      meanY: cntY > 0 ? sumY / cntY : 0,
+      rough: varN ? varSum / varN : 0
+    };
+    canvas.__skin = hit;
+    return hit;
+  }
+
+  function getSkin(canvas) {
+    try { return skinCache(canvas); } catch (e) { return null; }
+  }
+
+  /* 현재 사진을 분석해 추천 강도(45~70%)를 낸다 */
+  function autoSkinValue(sk) {
+    if (!sk) return 55;
+    var t = clamp((sk.rough - 0.008) / 0.024, 0, 1);   // 결이 거칠수록 조금 더
+    var u = clamp((170 - sk.meanY) / 70, 0, 1);        // 어두울수록 톤업이 필요해서 조금 더
+    var v = 46 + 16 * t + 10 * u;
+    if (sk.ratio < 0.05) v = Math.min(v, 52);          // 피부가 거의 없으면 가볍게
+    return Math.round(clamp(v, 45, 70));
+  }
+
+  /* 사진 → outCanvas 에 현재 셋팅의 색감을 입힌다 */
   function applyLook(photoCanvas, outCanvas, cfg) {
     var f = FILTER_BY_ID[cfg.fid] || FILTERS[0];
     var W = photoCanvas.width, H = photoCanvas.height;
@@ -1251,8 +1509,18 @@
     var wR = (cfg.warm || 0) * 0.42;
     var wG = (cfg.warm || 0) * 0.05;
     var wB = -(cfg.warm || 0) * 0.42;
+
+    /* 피부 보정 — 마스크·스무딩 결과는 사진별로 캐시 (슬라이더를 만지면 재사용) */
+    var skinAmt = clamp((cfg.skin || 0) / 100, 0, 1);
+    var sk = null;
+    if (skinAmt > 0.0005) {
+      sk = getSkin(photoCanvas);
+      if (!sk) skinAmt = 0;
+    }
+    var skinScale = skinAmt / 255;
+
     var plain = (f.id === 'none') && Math.abs(bright - 1) < 1e-6 && Math.abs(wR) < 1e-6 &&
-      Math.abs(conMul - 1) < 1e-6;
+      Math.abs(conMul - 1) < 1e-6 && !sk;
 
     /* 필터도 미세보정도 없으면 그대로 복사 */
     if (plain) {
@@ -1284,6 +1552,35 @@
     var sharpAmt = f.sharp * sMix * 0.6;
     var bl = sharpAmt > 0.004 ? getBlurMap(photoCanvas) : null;
     var bd = bl ? bl.data : null;
+
+    /* 피부 스무딩된 픽셀에도 같은 색감을 입힌다 (LUT·채도·강도·미세보정) */
+    var QO = [0, 0, 0];
+    function lookQ(r0, g0, b0) {
+      var ri = r0 | 0, gi = g0 | 0, bi = b0 | 0;
+      if (ri < 0) ri = 0; else if (ri > 255) ri = 255;
+      if (gi < 0) gi = 0; else if (gi > 255) gi = 255;
+      if (bi < 0) bi = 0; else if (bi > 255) bi = 255;
+      var fr = LR[ri], fg = LG[gi], fb = LB[bi];
+      if (sat !== 1) {
+        var lum = 0.299 * fr + 0.587 * fg + 0.114 * fb;
+        fr = lum + (fr - lum) * sat;
+        fg = lum + (fg - lum) * sat;
+        fb = lum + (fb - lum) * sat;
+      }
+      if (sMix !== 1) {
+        fr = r0 + (fr - r0) * sMix;
+        fg = g0 + (fg - g0) * sMix;
+        fb = b0 + (fb - b0) * sMix;
+      }
+      if (conMul !== 1) {
+        fr = 127.5 + (fr - 127.5) * conMul;
+        fg = 127.5 + (fg - 127.5) * conMul;
+        fb = 127.5 + (fb - 127.5) * conMul;
+      }
+      if (bright !== 1) { fr *= bright; fg *= bright; fb *= bright; }
+      if (wR !== 0) { fr += wR; fg += wG; fb += wB; }
+      QO[0] = fr; QO[1] = fg; QO[2] = fb;
+    }
 
     var p = 0;
     for (var y = 0; y < H; y++) {
@@ -1320,6 +1617,16 @@
         }
         if (bright !== 1) { fr *= bright; fg *= bright; fb *= bright; }
         if (wR !== 0) { fr += wR; fg += wG; fb += wB; }
+        if (sk) {
+          var mk = sk.mask[p >> 2] * skinScale;
+          if (mk > 0.002) {
+            var i3 = (p >> 2) * 3;
+            lookQ(sk.q[i3], sk.q[i3 + 1], sk.q[i3 + 2]);
+            fr += (QO[0] - fr) * mk;
+            fg += (QO[1] - fg) * mk;
+            fb += (QO[2] - fb) * mk;
+          }
+        }
         dst[p] = fr;
         dst[p + 1] = fg;
         dst[p + 2] = fb;
@@ -1374,11 +1681,24 @@
     ed.photo.__data = null;
     ed.photo.__blur = null;
     ed.photo.__cast = null;
+    ed.photo.__skin = null;
     renderLook();
     paintView(false);
     buildChips();
     if (cropping) { layoutCropLayer(); drawCropBox(); }
     scheduleZoomBtn();
+    if ((sessionCfg.skin || 0) > 0) scheduleSkinWarm(500);
+  }
+
+  /* 피부 분석을 미리 해 둔다 (첫 슬라이더 조작이 끊기지 않게). 안 쓰는 사진에서는 메모리를 아낀다. */
+  var skinWarmTimer = 0;
+  function scheduleSkinWarm(delay) {
+    if (skinWarmTimer) clearTimeout(skinWarmTimer);
+    skinWarmTimer = setTimeout(function () {
+      skinWarmTimer = 0;
+      if (!ed || cropping) return;
+      getSkin(ed.photo);
+    }, delay == null ? 700 : delay);
   }
 
   /* ============================================================
@@ -1578,7 +1898,7 @@
     var d = curDoc();
     resetBtn.disabled = !d || (d.rect.x === 0 && d.rect.y === 0 && d.rect.w === 1 && d.rect.h === 1 &&
       !d.geom.rot && !d.geom.flip && d.cfg.fid === 'none' &&
-      d.cfg.bright === 0 && d.cfg.warm === 0 && (d.cfg.contrast || 0) === 0);
+      d.cfg.bright === 0 && d.cfg.warm === 0 && (d.cfg.contrast || 0) === 0 && (d.cfg.skin || 0) === 0);
   }
 
   /* ============================================================
@@ -1603,6 +1923,9 @@
     var ct = c.contrast || 0;
     contrastInput.value = String(ct);
     contrastVal.textContent = (ct > 0 ? '+' : '') + ct;
+    var skv = c.skin || 0;
+    skinInput.value = String(skv);
+    skinVal.textContent = skv + '%';
     setActiveChip(c.fid);
     syncZoomControls();
   }
@@ -1648,8 +1971,22 @@
     d.cfg.bright = 0;
     d.cfg.warm = 0;
     d.cfg.contrast = 0;
+    d.cfg.skin = 0;
     afterCfgChange(true);
-    toast('강도 50% · 밝기 0 · 따뜻함 0 · 대비 0으로 되돌렸어요');
+    toast('강도 50% · 밝기 0 · 따뜻함 0 · 대비 0 · 피부 0으로 되돌렸어요');
+  }
+
+  /* 자동 — 지금 사진의 피부 비율·밝기·거칠기를 보고 추천 강도를 넣는다 */
+  function applyAutoSkin() {
+    var d = curDoc();
+    if (!d || !ed) return;
+    var sk = getSkin(ed.photo);
+    var v = autoSkinValue(sk);
+    d.cfg.skin = v;
+    afterCfgChange(true);
+    if (zoomOpen) zoomLive();
+    if (!sk || sk.ratio < 0.05) toast('피부를 거의 찾지 못해 ' + v + '%로 살짝만 넣었어요');
+    else toast('피부를 살펴 ' + v + '%로 맞췄어요');
   }
 
   function applyAllDocs() {
@@ -1713,6 +2050,8 @@
     var ct = c.contrast || 0;
     zContrastInput.value = String(ct);
     zContrastVal.textContent = signed(ct);
+    zSkinInput.value = String(c.skin || 0);
+    zSkinVal.textContent = (c.skin || 0) + '%';
     var f = FILTER_BY_ID[c.fid];
     zoomFilterName.textContent = f ? f.name : '원본';
   }
@@ -1745,7 +2084,7 @@
     var v = parseInt(input.value, 10);
     if (isNaN(v)) return;
     d.cfg[key] = v;
-    valEl.textContent = (key === 'strength') ? v + '%' : signed(v);
+    valEl.textContent = (key === 'strength' || key === 'skin') ? v + '%' : signed(v);
     syncSessionFromCurrent();
     refreshHistoryUI();
     zoomLive();
@@ -2400,6 +2739,7 @@
     tweakPanel.hidden = !open;
     tweakToggle.classList.toggle('open', open);
     tweakToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) scheduleSkinWarm(60);   // 피부 슬라이더를 골기 전에 분석을 미리 돌려 둔다
     scheduleZoomBtn();
   }
 
@@ -2596,6 +2936,22 @@
     afterCfgChange(true);
   });
 
+  /* 피부 보정 — 끄는 동안 바로 반영, 손을 떼면 히스토리 한 단계 */
+  skinInput.addEventListener('input', function () {
+    var d = curDoc();
+    if (!d) return;
+    d.cfg.skin = parseInt(skinInput.value, 10) || 0;
+    skinVal.textContent = d.cfg.skin + '%';
+    syncSessionFromCurrent();
+    refreshHistoryUI();
+    liveLook();
+  });
+  skinInput.addEventListener('change', function () {
+    if (!curDoc()) return;
+    afterCfgChange(true);
+  });
+  skinAutoBtn.addEventListener('click', applyAutoSkin);
+
   tweakToggle.addEventListener('click', function () {
     setTweakOpen(tweakPanel.hidden);
   });
@@ -2630,6 +2986,8 @@
   bindZoomSlider(zBrightInput, 'bright', zBrightVal);
   bindZoomSlider(zWarmInput, 'warm', zWarmVal);
   bindZoomSlider(zContrastInput, 'contrast', zContrastVal);
+  bindZoomSlider(zSkinInput, 'skin', zSkinVal);
+  zSkinAutoBtn.addEventListener('click', applyAutoSkin);
   zoomFold.addEventListener('click', function () {
     var folded = !zoomPanel.classList.contains('folded');
     zoomPanel.classList.toggle('folded', folded);
@@ -2704,6 +3062,8 @@
   brightInput.value = '0';
   warmInput.value = '0';
   contrastInput.value = '0';
+  skinInput.value = '0';
+  skinVal.textContent = '0%';
   refreshHistoryUI();
   setScreen('start');
 
@@ -2726,6 +3086,10 @@
           };
         }),
         canvas: ed ? { w: ed.W, h: ed.H } : null,
+        skin: ed && ed.photo.__skin ? {
+          w: ed.photo.__skin.w, h: ed.photo.__skin.h,
+          ratio: ed.photo.__skin.ratio, meanY: ed.photo.__skin.meanY, rough: ed.photo.__skin.rough
+        } : null,
         cropping: cropping,
         comparing: comparing,
         zooming: zoomOpen,
