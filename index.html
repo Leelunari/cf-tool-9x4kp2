@@ -667,7 +667,7 @@
     <li><b>필터 칩</b> — 사진 위에 얹을 색감을 고릅니다. 칩 줄은 위아래로 흔들리지 않고 <b>좌우로만</b> 밀립니다. <b>원본</b>을 누르면 필터가 꺼집니다.</li>
     <li><b>필터 강도</b> — 0~100%. 처음엔 <b>50%</b>로 시작하고, 올릴수록 색감이 진해집니다.</li>
     <li><b>미세 보정</b> — 밝기·따뜻함·대비(-30~+30)와 <b>피부 보정</b>(0~100%)을 따로 조절합니다.</li>
-    <li><b>피부 보정</b> — 피부 영역만 자동으로 찾아 모공·잔잡티만 매끈하게 정돈하고 톤을 뽀얗게 올립니다. 눈·속눈썹·눈썹·마스크 결 같은 가장자리는 그대로 살아 있습니다. 옆의 <b>자동</b>을 누르면 사진을 살펴 알맞은 강도(45~70%)를 넣어 줍니다.</li>
+    <li><b>피부 보정</b> — 피부 영역만 자동으로 찾아 결을 매끈하게 정돈하고 <b>화사한 크림·복숭아 톤</b>으로 밝게 올립니다. 눈·속눈썹·눈썹·마스크 결 같은 가장자리와 점·주근깨는 그대로 살아 있습니다. 옆의 <b>자동</b>을 누르면 사진을 살펴 알맞은 강도(45~65%)를 넣어 줍니다.</li>
     <li><b>설정 리셋</b> — 필터는 그대로 두고 강도 50%, 밝기 0, 따뜻함 0, 대비 0, 피부 보정 0으로 되돌립니다.</li>
   </ol>
   <h3>편집</h3>
@@ -704,7 +704,7 @@
     <ul class="facts">
       <li><span class="tick">✓</span><span><span class="k">7가지 크림 필터</span> — 생크림·살구버터·딸기버터·솜사탕·하이엔드·햇살·모닝필름</span></li>
       <li><span class="tick">✓</span><span><span class="k">꾹 눌러 원본 비교</span> — 누르고 있는 동안만 필터 전 사진을 봅니다.</span></li>
-      <li><span class="tick">✓</span><span><span class="k">피부 보정</span> — 피부만 매끈하게, 눈·속눈썹 결은 그대로. <b>자동</b> 버튼으로 한 번에.</span></li>
+      <li><span class="tick">✓</span><span><span class="k">피부 보정</span> — 피부만 화사하게, 눈·속눈썹 결은 그대로. <b>자동</b> 버튼으로 한 번에.</span></li>
       <li><span class="tick">✓</span><span><span class="k">크게 보기</span> — 사진 우상단 버튼으로 화면 가득 미리 봅니다.</span></li>
       <li><span class="tick">✓</span><span><span class="k">여러 장 한 번에</span> — 사진마다 따로, 또는 전체에 한 번에 적용.</span></li>
       <li><span class="tick">✓</span><span><span class="k">인터넷 없이 동작</span> — 비행기 모드에서도 그대로 쓸 수 있어요.</span></li>
@@ -1274,19 +1274,31 @@
   }
 
   /* ============================================================
-     피부 보정 (오프라인)
+     피부 보정 (오프라인) — v6: 화사한 크림·복숭아 톤업
      1) 피부 영역 자동 감지 — YCbCr 대역 + 채도/휘도 조건을 0~1 연속 가중치로.
         어두운 픽셀(눈동자·속눈썹·눈썹·머리)과 밝고 무채색인 영역(흰 마스크·치아·흰자위)은 제외.
      2) 경계 보존 스무딩 — Fast Guided Filter(He & Sun 2015). 계수(a,b)는 축소본에서
         박스 필터(O(1))로 계산해 올리고, 가이드는 **원본 해상도**를 써서
         속눈썹·눈썹·눈·마스크 결 같은 에지는 번지지 않게 둔다.
-     3) 마스크 안에서만 스무딩 + 은은한 톤업(명도 살짝↑, 노란기/붉은기 균일화).
+        (v6: 반경·믹스는 줄이고 ‘결 정돈’만 — 화사의 주인공은 톤업이 맡는다)
+     3) 톤업 — 채널별 감마 리프트(R 0.52 · G 0.51 · B 0.48)로 피부만 맑고 뽀앍게.
+        그림자도 같이 들어올려 밝은 곳만 남는 반쪽 톤업이 아니고,
+        아주 어두운 곳(점·주근깨·눈 밑 그림자)은 휘도 기준으로 덜 올려 입체감을 남긴다.
+     4) 강도 곡선은 f(a)=1-(1-a)^2.2 — 60%에서도 충분히 화사하고 80~100%는 살쨍 더.
      결과는 사진 캔버스에 캐시해 슬라이더를 만지는 동안에는 다시 계산하지 않는다.
      ============================================================ */
   var SKIN_SUB = 4;         // 계수 계산용 축소 배율
-  var SKIN_EPS = 0.006;     // 가이드 분산 임계값 — 작을수록 결을 많이 남기고, 클수록 매끈
-  var SKIN_RFRAC = 0.0068;  // 스무딩 반경 = 사진 짧은 변 × 이 값
-  var SKIN_GAIN = [1.035, 1.085, 1.165];  // 톤업 채널 게인(명도↑ · 노란기↓)
+  var SKIN_EPS = 0.0003;    // 가이드 분산 임계값 — 작을수록 결을 많이 남기고, 클수록 매끈
+  var SKIN_RFRAC = 0.0056;  // 스무딩 반경 = 사진 짧은 변 × 이 값
+  var SKIN_TONE_P = [0.52, 0.51, 0.48];  // 톤업 감마(채널별) — 명도↑ · 노란기↓, 그림자도 화사하게
+  var SKIN_GAIN = [1.000, 1.005, 1.020]; // 톤업 후 채널 게인(미세 조정)
+  var SKIN_TONE_EASE = 2.2; // 강도 곡선 모양: f(a)=1-(1-a)^EASE (노브를 조금 올려도 바로 화사하게)
+  var SKIN_TONE_DARK_LO = 78;  // 이 밝기 아래는 톤업을 덜 준다(점·주근깨·눈 밑 그림자 보존)
+  var SKIN_TONE_DARK_HI = 132; // 여기서부터 톤업 100%
+  var SKIN_MIX_GAMMA = 0.82; // 마스크 믹스 곡선 (1보다 작으면 피부 중앙부가 조금 더 강하게)
+  var SKIN_SM_FACTOR = 0.55; // 스무딩 믹스 비율 — 톤업과 따로 조절
+  var SKIN_DARK_LO = 42;    // 이 밝기 아래는 피부가 아님(눈동자·머리)
+  var SKIN_DARK_HI = 80;    // 여기까지 0→1 — 눈썹·속눈썹 경계를 살리려고 살짝 올린다
 
   function smoothBand(x, a, b) {
     var t = (x - a) / (b - a);
@@ -1374,7 +1386,7 @@
       var mn = r0 < g0 ? (r0 < b0 ? r0 : b0) : (g0 < b0 ? g0 : b0);
       var sat = mx > 0 ? (mx - mn) / mx : 0;
       var wgt = skinBand(Cr, 132, 141, 174, 183) * skinBand(Cb, 74, 85, 127, 136)
-              * skinBand(Y, 42, 80, 244, 252)
+              * skinBand(Y, SKIN_DARK_LO, SKIN_DARK_HI, 244, 252)
               * skinBand(sat, 0.09, 0.17, 0.60, 0.76)
               * smoothBand(r0 - b0, 3, 17);
       /* 밝으면서 무채색인 곳(흰 마스크·치아·흰자위·하이라이트)은 한 번 더 뺀다 */
@@ -1388,6 +1400,9 @@
       chan[2][i] = b0 / 255;
     }
     boxBlur(maskS, bw, bh, 1, maskS);   // 경계 페더링
+    if (SKIN_MIX_GAMMA !== 1) {         // 피부 중앙부는 조금 더, 경계는 부드럽게
+      for (i = 0; i < n; i++) maskS[i] = Math.pow(maskS[i], SKIN_MIX_GAMMA);
+    }
 
     /* ---- 2) Fast Guided Filter 계수 (축소본에서 박스 필터) ---- */
     var rs = Math.max(1, Math.round(Math.min(W, H) * SKIN_RFRAC / SKIN_SUB));
@@ -1457,9 +1472,6 @@
           var av = Ar2[x0] + (Ar2[x1] - Ar2[x0]) * fx;
           var bv = Br2[x0] + (Br2[x1] - Br2[x0]) * fx;
           var qv = (av * (src[i4 + ch] / 255) + bv) * 255;
-          var gch = SKIN_GAIN[ch];
-          if (qv > 190) gch = 1 + (gch - 1) * (1 - 0.7 * Math.min(1, (qv - 190) / 55));
-          qv *= gch;
           q[i3 + ch] = qv < 0 ? 0 : (qv > 255 ? 255 : qv);
         }
       }
@@ -1487,9 +1499,9 @@
     if (!sk) return 55;
     var t = clamp((sk.rough - 0.008) / 0.024, 0, 1);   // 결이 거칠수록 조금 더
     var u = clamp((170 - sk.meanY) / 70, 0, 1);        // 어두울수록 톤업이 필요해서 조금 더
-    var v = 46 + 16 * t + 10 * u;
-    if (sk.ratio < 0.05) v = Math.min(v, 52);          // 피부가 거의 없으면 가볍게
-    return Math.round(clamp(v, 45, 70));
+    var v = 46 + 12 * t + 8 * u;
+    if (sk.ratio < 0.05) v = Math.min(v, 48);          // 피부가 거의 없으면 가볍게
+    return Math.round(clamp(v, 45, 66));
   }
 
   /* 사진 → outCanvas 에 현재 셋팅의 색감을 입힌다 */
@@ -1517,7 +1529,25 @@
       sk = getSkin(photoCanvas);
       if (!sk) skinAmt = 0;
     }
-    var skinScale = skinAmt / 255;
+    var skinTone = skinAmt > 0 ? (1 - Math.pow(1 - skinAmt, SKIN_TONE_EASE)) : 0;
+    var skinSmooth = skinAmt * SKIN_SM_FACTOR;
+
+    /* 톤업 채널 — 채널별 감마 리프트(그림자도 화사하게) + 하이라이트는 자연스럽게 붙는다.
+       256단 룩업으로 만들어 픽셀마다 pow를 부르지 않는다. */
+    function toneLUT(p, g) {
+      var a = new Float32Array(256);
+      for (var t = 0; t < 256; t++) {
+        var full = Math.pow(t / 255, p) * g * 255;
+        a[t] = full > 255 ? 255 : full;
+      }
+      return a;
+    }
+    var tR = null, tG = null, tB = null;
+    if (skinTone > 0) {
+      tR = toneLUT(SKIN_TONE_P[0], SKIN_GAIN[0]);
+      tG = toneLUT(SKIN_TONE_P[1], SKIN_GAIN[1]);
+      tB = toneLUT(SKIN_TONE_P[2], SKIN_GAIN[2]);
+    }
 
     var plain = (f.id === 'none') && Math.abs(bright - 1) < 1e-6 && Math.abs(wR) < 1e-6 &&
       Math.abs(conMul - 1) < 1e-6 && !sk;
@@ -1618,13 +1648,32 @@
         if (bright !== 1) { fr *= bright; fg *= bright; fb *= bright; }
         if (wR !== 0) { fr += wR; fg += wG; fb += wB; }
         if (sk) {
-          var mk = sk.mask[p >> 2] * skinScale;
-          if (mk > 0.002) {
+          var mv0 = sk.mask[p >> 2] / 255;
+          if (mv0 > 0.002) {
             var i3 = (p >> 2) * 3;
-            lookQ(sk.q[i3], sk.q[i3 + 1], sk.q[i3 + 2]);
-            fr += (QO[0] - fr) * mk;
-            fg += (QO[1] - fg) * mk;
-            fb += (QO[2] - fb) * mk;
+            var mks = mv0 * skinSmooth;       // 경계 보존 스무딩
+            if (mks > 0.002) {
+              lookQ(sk.q[i3], sk.q[i3 + 1], sk.q[i3 + 2]);
+              fr += (QO[0] - fr) * mks;
+              fg += (QO[1] - fg) * mks;
+              fb += (QO[2] - fb) * mks;
+            }
+            var mkt = mv0 * skinTone;          // 화사한 크림 톤업
+            if (mkt > 0.002) {
+              /* 아주 어두운 곳(점·주근깨·눈 밑 그림자)은 덜 들어올려 입체감을 남긴다.
+                 채널마다 따로 재면 색이 노랗게 뜨므로 휘도(Y) 하나로 판단해 같이 줄인다. */
+              var lum0 = 0.299 * fr + 0.587 * fg + 0.114 * fb;
+              var keep = smoothBand(lum0, SKIN_TONE_DARK_LO, SKIN_TONE_DARK_HI);
+              mkt *= keep;
+              if (mkt > 0.002) {
+                var ix = fr < 0 ? 0 : (fr > 255 ? 255 : fr | 0);
+                fr += (tR[ix] - fr) * mkt;
+                ix = fg < 0 ? 0 : (fg > 255 ? 255 : fg | 0);
+                fg += (tG[ix] - fg) * mkt;
+                ix = fb < 0 ? 0 : (fb > 255 ? 255 : fb | 0);
+                fb += (tB[ix] - fb) * mkt;
+              }
+            }
           }
         }
         dst[p] = fr;

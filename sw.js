@@ -1,6 +1,6 @@
 /* 크림필터 — 오프라인 캐시 서비스 워커
    같은 출처(이 사이트) 파일만 캐시합니다. 외부 요청은 만들지도, 넘기지도 않습니다. */
-const CACHE = 'cream-filter-v5';
+const CACHE = 'cream-filter-v6';
 const ASSETS = [
   './',
   './index.html',
